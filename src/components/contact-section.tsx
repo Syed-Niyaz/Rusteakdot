@@ -28,7 +28,7 @@ export function ContactSection() {
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3 text-gold-dark text-[11px] uppercase tracking-[0.3em] font-medium">
               <span className="w-8 h-[1px] bg-gold-dark" />
-              <span>GANG TOWER SHOWROOM</span>
+              <span>GANG TOWER OFFICE</span>
             </div>
 
             <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.15] text-[#181714]">
@@ -59,7 +59,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <h4 className="text-xs uppercase tracking-wider font-semibold text-ink">
-                    Main Showroom & Studio
+                    Main Office &amp; Studio
                   </h4>
                   <p className="text-xs text-ink-muted leading-relaxed mt-1">
                     Office No. 4, First Floor, Gang Tower,

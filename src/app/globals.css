@@ -187,11 +187,18 @@
   .sequence-canvas-shell {
     position: absolute;
     left: 50%;
-    top: 50%;
-    width: min(98vw, 1680px);
-    width: min(98vw, 1680px, calc(92svh * 1.7778));
+    top: 42%;
+    width: 100vw;
     aspect-ratio: 16 / 9;
     transform: translate(-50%, -50%);
+  }
+
+  @media (min-width: 768px) {
+    .sequence-canvas-shell {
+      top: 50%;
+      width: min(98vw, 1680px);
+      width: min(98vw, 1680px, calc(92svh * 1.7778));
+    }
   }
 
   /* ── Card Styles ── */
@@ -209,25 +216,37 @@
 }
 
 /* ── White-Glove Delivery Journey Animation (10s seamless loop) ── */
+:root {
+  --truck-start: 50px;
+  --truck-end: calc(100% - 112px);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --truck-start: 56px;
+    --truck-end: calc(100% - 134px);
+  }
+}
+
 @keyframes truckDriveHorizontal {
   0%, 20% {
-    left: 56px;
+    left: var(--truck-start);
     opacity: 1;
   }
   70%, 90% {
-    left: calc(100% - 134px);
+    left: var(--truck-end);
     opacity: 1;
   }
   95% {
-    left: calc(100% - 134px);
+    left: var(--truck-end);
     opacity: 0;
   }
   97% {
-    left: 56px;
+    left: var(--truck-start);
     opacity: 0;
   }
   100% {
-    left: 56px;
+    left: var(--truck-start);
     opacity: 1;
   }
 }

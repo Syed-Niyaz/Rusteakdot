@@ -69,6 +69,7 @@ export function MainHomeScrollingExperience() {
     if (!section || !stage) return;
 
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -153,13 +154,25 @@ export function MainHomeScrollingExperience() {
       {/* ── Fixed / Pinned Stage in Viewport ── */}
       <div
         ref={stageRef}
-        className="relative h-screen h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-12 sm:pt-14 pb-3 sm:pb-4 px-4 sm:px-6 lg:px-8 bg-[#faf9f6]"
+        className="relative h-screen h-[100svh] md:h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-14 sm:pt-16 pb-4 sm:pb-5 px-4 sm:px-6 lg:px-8 bg-[#faf9f6]"
       >
         {/* Radial Warm Ambient Lighting across canvas */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_95%_75%_at_50%_48%,rgba(255,255,255,0.95)_0%,rgba(250,248,245,0.75)_55%,rgba(242,238,228,0.5)_100%)] z-0" />
 
         {/* ── SOFA FRAME CANVAS (Centerpiece - BIG & Grand) ── */}
-        <FrameCanvas ref={canvasRef} className="absolute inset-0 z-0" />
+        <FrameCanvas ref={canvasRef} className="absolute inset-0 z-0 mix-blend-multiply" />
+
+        {/* ── LEFT SIDE FOG & ATMOSPHERE (Matches Right Side) ── */}
+        <div className="absolute left-0 top-0 bottom-0 w-[45vw] max-w-[700px] pointer-events-none z-10 overflow-hidden">
+          {/* Layer 1: Soft White/Cream Fog Mist */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_80%_at_15%_50%,rgba(255,255,255,0.92)_0%,rgba(250,248,245,0.65)_45%,transparent_100%)] blur-2xl" />
+
+          {/* Layer 2: Luminous Studio Fog Drift */}
+          <div className="absolute -left-[15%] top-[15%] w-[38vw] h-[70vh] bg-gradient-to-r from-[#faf9f6]/95 via-[#faf9f6]/75 to-transparent blur-3xl opacity-90" />
+
+          {/* Layer 3: Warm Champagne Golden Ambient Glow */}
+          <div className="absolute left-[5%] bottom-[20%] w-[25vw] h-[35vh] bg-[radial-gradient(circle,rgba(224,195,138,0.22)_0%,transparent_70%)] blur-2xl" />
+        </div>
 
         {/* ── RIGHT SIDE FOG & ATMOSPHERE ── */}
         <div className="absolute right-0 top-0 bottom-0 w-[45vw] max-w-[700px] pointer-events-none z-10 overflow-hidden">
@@ -206,15 +219,9 @@ export function MainHomeScrollingExperience() {
           </div>
         </header>
 
-        {/* ── LEFT SIDE TEXT (Seamless Fog Effect, Mobile-Adaptive) ── */}
-        <div className="relative z-20 w-full max-w-[1540px] mx-auto my-auto py-1 sm:py-2">
-          {/* Seamless Fog Layer behind text */}
-          <div className="absolute -left-[8%] top-1/2 -translate-y-1/2 w-[85vw] sm:w-[55vw] max-w-[640px] h-[75vh] pointer-events-none z-0 overflow-hidden">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_25%_50%,rgba(250,249,246,0.95)_0%,rgba(250,249,246,0.7)_50%,transparent_100%)] blur-3xl" />
-            <div className="absolute left-0 top-[15%] w-[65vw] sm:w-[42vw] h-[55vh] bg-gradient-to-r from-[#faf9f6] via-[#faf9f6]/85 to-transparent blur-2xl opacity-90" />
-          </div>
-
-          <div className="relative flex items-center justify-between min-h-[300px] sm:min-h-[380px] lg:min-h-[440px]">
+        {/* ── LEFT SIDE TEXT (Bottom on mobile so sofa stays unobstructed; centered-left on desktop) ── */}
+        <div className="relative z-20 w-full max-w-[1540px] mx-auto mt-auto mb-2 md:my-auto py-1 sm:py-2">
+          <div className="relative flex items-end md:items-center justify-between min-h-0 md:min-h-[380px] lg:min-h-[440px]">
             {/* The Left Narrative Text (Directly in scene, NO container, NO box) */}
             <div className="relative z-10 w-full max-w-sm sm:max-w-md lg:max-w-[460px] pl-1 sm:pl-2">
               {chapters.map((chapter, idx) => (

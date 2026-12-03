@@ -39,7 +39,7 @@ const craftsmanshipFeatures = [
   {
     number: "06",
     title: "Direct Workshop Transparency",
-    subtitle: "Gang Tower Showroom",
+    subtitle: "Gang Tower Office",
     description:
       "Visit our studio at Gang Tower, Jodhpur. Inspect the raw wood slabs, feel fabric swatches in natural light, and observe masters at work.",
   },

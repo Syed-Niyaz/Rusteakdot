@@ -448,7 +448,7 @@ export function ProductsEcommerceSection({
             <div className="bg-white p-6 border border-hairline rounded-sm">
               <span className="text-2xl">🏛️</span>
               <h4 className="font-heading text-base font-semibold text-ink mt-3">
-                Gang Tower Showroom
+                Gang Tower Office
               </h4>
               <p className="text-xs text-ink-muted leading-relaxed mt-1">
                 Visit our live atelier in Jodhpur opposite Arora Honda, near Bombay Motors Circle, for a private design consultation.
@@ -577,7 +577,7 @@ export function ProductsEcommerceSection({
                     <svg className="w-3.5 h-3.5 text-gold-dark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                     </svg>
-                    <span>Call Showroom</span>
+                    <span>Call Office</span>
                   </a>
                 </div>
               </div>

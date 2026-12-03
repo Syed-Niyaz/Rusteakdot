@@ -67,6 +67,9 @@ export function Footer() {
               <Link href="/before-after" className="hover:text-gold transition-colors">
                 Before &amp; After
               </Link>
+              <Link href="/workflow" className="hover:text-gold transition-colors">
+                How We Work
+              </Link>
             </nav>
           </div>
 
@@ -84,10 +87,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Showroom & Location (From User's Image) */}
+          {/* Office & Location */}
           <div className="lg:col-span-3">
             <h4 className="text-[11px] uppercase tracking-[0.25em] font-semibold text-gold">
-              Jodhpur Showroom
+              Jodhpur Office
             </h4>
             <div className="mt-4 text-xs text-[#9e998f] space-y-2 leading-relaxed">
               <p className="text-white font-medium">

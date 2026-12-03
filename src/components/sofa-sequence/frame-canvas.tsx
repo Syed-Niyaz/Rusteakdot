@@ -136,10 +136,12 @@ export const FrameCanvas = forwardRef<FrameCanvasHandle, FrameCanvasProps>(
       resizeCanvas();
       const observer = new ResizeObserver(resizeCanvas);
       observer.observe(canvas);
+      window.addEventListener("resize", resizeCanvas, { passive: true });
       window.addEventListener("orientationchange", resizeCanvas);
 
       return () => {
         observer.disconnect();
+        window.removeEventListener("resize", resizeCanvas);
         window.removeEventListener("orientationchange", resizeCanvas);
       };
     }, [resizeCanvas]);
